@@ -5,86 +5,322 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Proposta Comercial Oficial — Brvolts Soluções Elétricas</title>
     
-    <meta name="theme-color" content="#0b0d13">
+    <meta name="theme-color" content="#121316">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="icon" href="brvolts-logo.png" type="image/png">
+    <link rel="icon" href="assets/brand/brvolts_badge.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="assets/brand/monogram-brvolts.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/web-icons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/brand/web-icons/apple-touch-icon-180x180.png">
     
     <!-- Bibliotecas Externas: Tailwind CSS, Supabase JS, Canvas Confetti -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts — ArtCraft + Electrical CAD (BRvolts Oficial) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Geist+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * { -webkit-tap-highlight-color: transparent; }
 
+        @property --btn-grad-angle { syntax: "<angle>"; inherits: true; initial-value: 135deg; }
+        @property --btn-stop-1 { syntax: "<color>"; inherits: true; initial-value: #00c86b; }
+        @property --btn-stop-2 { syntax: "<color>"; inherits: true; initial-value: #00c86b; }
+        @property --btn-stop-3 { syntax: "<color>"; inherits: true; initial-value: #00c86b; }
+
         :root {
-            --brand-primary: #2563eb;
-            --brand-accent: #3b82f6;
-            --doc-bg: #0b0d13;
-            --doc-panel: #111520;
-            --doc-card: #171c2b;
-            --doc-border: #22293d;
+            color-scheme: dark;
+            --bg: #121316;
+            --bg-raised: #101014;
+            --bg-sunken: #060607;
+            --ink: #f2f1ee;
+            --ink-strong: #ffffff;
+            --muted: rgba(242, 241, 238, 0.72);
+            --faint: rgba(242, 241, 238, 0.56);
+            --line: rgba(242, 241, 238, 0.16);
+            --line-strong: rgba(242, 241, 238, 0.36);
+            --brv-blue: #2d81ff;
+            --brv-blue-ink: #74aaff;
+            --brv-green: #00c86b;
+            --brv-green-ink: #3ee898;
+            --on-brv-green: #04160e;
+            --danger: #ff6259;
+            --star-gold: #f5b82e;
+            --cad-grid: rgba(242, 241, 238, 0.055);
+            --brand-primary: #2d81ff;
+            --brand-accent: #00c86b;
+            --doc-bg: var(--bg);
+            --doc-panel: var(--bg-raised);
+            --doc-card: #16171c;
+            --doc-border: var(--line);
+            --font-display: "Archivo", "Inter", system-ui, sans-serif;
+            --font-sans: "Inter", system-ui, sans-serif;
+            --font-mono: "Geist Mono", ui-monospace, monospace;
+            --font-serif: "Instrument Serif", Georgia, serif;
+            --brv-logo-f1: #00C86B;
+            --brv-logo-f2: #008F4C;
+            --brv-logo-f3: #2D81FF;
+            --brv-logo-f4: #004BB8;
+            --brv-logo-br: #00C86B;
+            --brv-logo-volts: #FFFFFF;
+            --brv-logo-sub: #94A3B8;
+            --brv-selo-bg: #101014;
+            --brv-selo-grid: rgba(242, 241, 238, 0.06);
+            --brv-selo-border: rgba(242, 241, 238, 0.22);
+            --brv-selo-cross: rgba(242, 241, 238, 0.45);
         }
 
-        body { 
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; 
-            background-color: var(--doc-bg); 
-            color: #f1f5f9; 
-            overflow-x: hidden; 
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f2f1ee;
+            --bg-raised: #faf9f7;
+            --bg-sunken: #e9e8e4;
+            --ink: #101014;
+            --ink-strong: #000000;
+            --muted: rgba(16, 16, 20, 0.72);
+            --faint: rgba(16, 16, 20, 0.54);
+            --line: rgba(16, 16, 20, 0.14);
+            --line-strong: rgba(16, 16, 20, 0.36);
+            --brv-blue: #0057d9;
+            --brv-blue-ink: #0046b0;
+            --brv-green: #007a40;
+            --brv-green-ink: #006635;
+            --on-brv-green: #ffffff;
+            --danger: #d9382f;
+            --star-gold: #c98600;
+            --cad-grid: rgba(16, 16, 20, 0.055);
+            --brand-primary: #0057d9;
+            --brand-accent: #007a40;
+            --doc-bg: var(--bg);
+            --doc-panel: var(--bg-raised);
+            --doc-card: #ffffff;
+            --doc-border: var(--line);
+            --brv-logo-f1: #00A859;
+            --brv-logo-f2: #008646;
+            --brv-logo-f3: #0057D9;
+            --brv-logo-f4: #003B99;
+            --brv-logo-br: #00A859;
+            --brv-logo-volts: #101014;
+            --brv-logo-sub: #475569;
+            --brv-selo-bg: #F2F1EE;
+            --brv-selo-grid: rgba(16, 16, 20, 0.06);
+            --brv-selo-border: rgba(16, 16, 20, 0.18);
+            --brv-selo-cross: rgba(16, 16, 20, 0.45);
         }
 
-        /* Design Sólido Corporativo Profissional — SEM GLASSMORPHISM (Exclusivo da Proposta) */
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg);
+            background-image:
+                linear-gradient(to right, var(--cad-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--cad-grid) 1px, transparent 1px);
+            background-size: 48px 48px;
+            color: var(--ink);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: var(--font-display);
+            letter-spacing: -0.02em;
+        }
+
+        .font-mono, code, pre {
+            font-family: var(--font-mono) !important;
+        }
+
+        /* ArtCraft + Electrical CAD Wordmark */
+        .brv-wordmark-name {
+            font-family: var(--font-display);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            color: var(--ink-strong);
+        }
+        .brv-wordmark-name .brv-accent {
+            color: var(--brv-green);
+        }
+        .brv-wordmark-sub {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+
+        .brv-official-logo .brv-f1, .brv-selo-cad .brv-f1 { fill: var(--brv-logo-f1); }
+        .brv-official-logo .brv-f2, .brv-selo-cad .brv-f2 { fill: var(--brv-logo-f2); }
+        .brv-official-logo .brv-f3, .brv-selo-cad .brv-f3 { fill: var(--brv-logo-f3); }
+        .brv-official-logo .brv-f4, .brv-selo-cad .brv-f4 { fill: var(--brv-logo-f4); }
+        .brv-official-logo .brv-txt-br { fill: var(--brv-logo-br); }
+        .brv-official-logo .brv-txt-volts { fill: var(--brv-logo-volts); }
+        .brv-official-logo .brv-txt-sub { fill: var(--brv-logo-sub); }
+        .brv-selo-cad .brv-selo-rect { fill: var(--brv-selo-bg); stroke: var(--brv-selo-border); }
+        .brv-selo-cad .brv-selo-grid { stroke: var(--brv-selo-grid); }
+        .brv-selo-cad .brv-selo-cross { stroke: var(--brv-selo-cross); }
+
+        /* Painel & Cards — Geometria CAD Retangular (2px) */
         .doc-panel {
             background-color: var(--doc-panel);
             border: 1px solid var(--doc-border);
-            border-radius: 1.25rem;
-            box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.65);
+            border-radius: 2px !important;
+            box-shadow: 0 20px 44px -20px rgba(0, 0, 0, 0.55);
+            position: relative;
         }
 
         .doc-card {
             background-color: var(--doc-card);
             border: 1px solid var(--doc-border);
-            border-radius: 0.875rem;
+            border-radius: 2px !important;
+        }
+
+        #prop-content {
+            border-top: 3px solid transparent;
+            background-image:
+                linear-gradient(var(--doc-panel), var(--doc-panel)),
+                linear-gradient(90deg, var(--brv-green) 0%, var(--brv-blue) 100%);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        /* CAD Crosshair Frame */
+        .cad-frame { position: relative; }
+        .cad-crosshair {
+            position: absolute;
+            width: 11px;
+            height: 11px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .cad-crosshair::before,
+        .cad-crosshair::after {
+            content: "";
+            position: absolute;
+            background: var(--line-strong);
+        }
+        .cad-crosshair::before { top: 5px; left: 0; width: 11px; height: 1px; }
+        .cad-crosshair::after  { left: 5px; top: 0; width: 1px; height: 11px; }
+        .cad-crosshair--tl { top: -6px; left: -6px; }
+        .cad-crosshair--tr { top: -6px; right: -6px; }
+        .cad-crosshair--bl { bottom: -6px; left: -6px; }
+        .cad-crosshair--br { bottom: -6px; right: -6px; }
+
+        /* Geometria CAD 2px em botões e caixas */
+        .rounded-3xl, .rounded-2xl, .rounded-xl, .rounded-lg {
+            border-radius: 2px !important;
+        }
+
+        /* Header e Action Bar */
+        header.no-print {
+            background: color-mix(in srgb, var(--bg-raised) 92%, transparent) !important;
+            border-bottom: 1px solid var(--line) !important;
+            border-top: 2px solid var(--brv-green);
+        }
+        #prop-action-bar {
+            background: color-mix(in srgb, var(--bg-raised) 96%, transparent) !important;
+            border-top: 1px solid var(--line-strong) !important;
+            backdrop-filter: blur(12px);
+        }
+        #menu-dropdown-opcoes-proposta {
+            background: var(--bg-raised) !important;
+            border: 1px solid var(--line-strong) !important;
+            border-radius: 2px !important;
+        }
+
+        /* Botão ArtCraft Primário Fluid */
+        .btn-wa-fluid {
+            background: linear-gradient(var(--btn-grad-angle), var(--btn-stop-1) 0%, var(--btn-stop-2) 55%, var(--btn-stop-3) 100%) !important;
+            color: var(--on-brv-green) !important;
+            border: 1px solid color-mix(in srgb, var(--brv-green) 70%, #ffffff 30%) !important;
+            border-radius: 2px !important;
+            font-weight: 700 !important;
+            transition:
+                --btn-grad-angle 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                --btn-stop-1 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                --btn-stop-2 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                --btn-stop-3 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.18s ease,
+                box-shadow 0.25s ease !important;
+        }
+        .btn-wa-fluid:hover {
+            --btn-grad-angle: 145deg;
+            --btn-stop-1: #00d974;
+            --btn-stop-2: #00a876;
+            --btn-stop-3: #2d81ff;
+            box-shadow: 0 12px 28px -8px color-mix(in srgb, var(--brv-green) 42%, transparent) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Light mode adjustments */
+        :root[data-theme="light"] .text-white { color: var(--ink-strong) !important; }
+        :root[data-theme="light"] .text-zinc-100,
+        :root[data-theme="light"] .text-zinc-200,
+        :root[data-theme="light"] .text-slate-100,
+        :root[data-theme="light"] .text-slate-200 { color: var(--ink) !important; }
+        :root[data-theme="light"] .text-zinc-300,
+        :root[data-theme="light"] .text-zinc-400,
+        :root[data-theme="light"] .text-slate-300,
+        :root[data-theme="light"] .text-slate-400 { color: var(--muted) !important; }
+        :root[data-theme="light"] .text-zinc-500 { color: var(--faint) !important; }
+        :root[data-theme="light"] .bg-zinc-900,
+        :root[data-theme="light"] .bg-zinc-900\/80,
+        :root[data-theme="light"] .bg-zinc-900\/50 { background-color: var(--bg-sunken) !important; }
+        :root[data-theme="light"] .bg-zinc-800 { background-color: var(--bg-sunken) !important; color: var(--ink) !important; border-color: var(--line) !important; }
+        :root[data-theme="light"] .bg-zinc-800:hover { background-color: #dcdad4 !important; }
+        :root[data-theme="light"] .border-zinc-800,
+        :root[data-theme="light"] .border-zinc-700,
+        :root[data-theme="light"] .border-\[\#22293d\] { border-color: var(--line) !important; }
+        :root[data-theme="light"] .btn-wa-fluid,
+        :root[data-theme="light"] .btn-wa-fluid * { color: #ffffff !important; }
+
+        /* Preservar Canvas e Box PIX em alto contraste para leitura bancária */
+        #canvas-assinatura-pad { background-color: #ffffff !important; }
+        #prop-pix-box-qrcode, #prop-pix-box-chave {
+            background-color: #ffffff !important;
+            color: #101014 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        #prop-pix-box-qrcode *, #prop-pix-box-chave * {
+            color: #101014 !important;
         }
 
         /* Spinner */
-        .spinner { 
-            border: 3px solid rgba(255, 255, 255, 0.1); 
-            border-left-color: #3b82f6; 
-            border-radius: 50%; 
-            width: 42px; 
-            height: 42px; 
-            animation: spin 0.8s linear infinite; 
-            margin: 0 auto; 
+        .spinner {
+            border: 3px solid var(--line);
+            border-left-color: var(--brv-green);
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         .hidden { display: none !important; }
 
-        /* Estilo de Impressão Limpo A4 - Exatamente 1 Página sem corte */
+        /* Estilo de Impressão Limpo A4 CAD - Exatamente 1 Página sem corte */
         @media print {
-            @page { 
-                size: A4 portrait; 
-                margin: 5mm 8mm; 
+            @page {
+                size: A4 portrait;
+                margin: 5mm 8mm;
             }
-            html, body { 
-                background: #ffffff !important; 
-                color: #09090b !important; 
-                padding: 0 !important; 
-                margin: 0 !important; 
+            html, body {
+                background: #ffffff !important;
+                background-image: none !important;
+                color: #101014 !important;
+                padding: 0 !important;
+                margin: 0 !important;
                 font-size: 8pt !important;
                 line-height: 1.3 !important;
                 height: auto !important;
                 overflow: visible !important;
             }
-            .no-print, #prop-action-bar, #prop-google-review-banner, #modal-sucesso-aceite { 
-                display: none !important; 
+            .no-print, #prop-action-bar, #prop-google-review-banner, #modal-sucesso-aceite, .cad-crosshair {
+                display: none !important;
             }
             header, footer {
                 display: none !important;
@@ -97,18 +333,21 @@
             #prop-content {
                 display: block !important;
                 background: #ffffff !important;
+                background-image: none !important;
                 border: none !important;
+                border-top: 3px solid #101014 !important;
                 box-shadow: none !important;
                 padding: 6px 10px !important;
                 margin: 0 !important;
             }
             .doc-panel, .doc-card {
                 background: #ffffff !important;
-                border: 1px solid #e4e4e7 !important;
+                border: 1px solid #cbd5e1 !important;
+                border-radius: 2px !important;
                 backdrop-filter: none !important;
                 -webkit-backdrop-filter: none !important;
                 box-shadow: none !important;
-                color: #09090b !important;
+                color: #101014 !important;
             }
             .space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 6px !important; }
             .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 5px !important; }
@@ -126,17 +365,29 @@
             h3 { font-size: 8.5pt !important; }
             h4 { font-size: 8pt !important; }
             p, span, td, th { font-size: 7.5pt !important; line-height: 1.2 !important; }
-            .print-text-dark { color: #000000 !important; }
-            .print-text-muted { color: #1e293b !important; }
+            #prop-pix-qrcode-img { width: 56px !important; height: 56px !important; }
+            .print-text-dark, .brv-wordmark-name { color: #101014 !important; }
+            .brv-wordmark-name .brv-accent { color: #007a40 !important; }
+            .brv-official-logo .brv-f1, .brv-selo-cad .brv-f1 { fill: #00A859 !important; }
+            .brv-official-logo .brv-f2, .brv-selo-cad .brv-f2 { fill: #008646 !important; }
+            .brv-official-logo .brv-f3, .brv-selo-cad .brv-f3 { fill: #0057D9 !important; }
+            .brv-official-logo .brv-f4, .brv-selo-cad .brv-f4 { fill: #003B99 !important; }
+            .brv-official-logo .brv-txt-br { fill: #00A859 !important; }
+            .brv-official-logo .brv-txt-volts { fill: #101014 !important; }
+            .brv-official-logo .brv-txt-sub { fill: #475569 !important; }
+            .brv-selo-cad .brv-selo-rect { fill: #F2F1EE !important; stroke: rgba(16,16,20,0.22) !important; }
+            .brv-selo-cad .brv-selo-grid { stroke: rgba(16,16,20,0.06) !important; }
+            .brv-selo-cad .brv-selo-cross { stroke: rgba(16,16,20,0.45) !important; }
+            .print-text-muted { color: #475569 !important; }
             .print-border { border-color: #cbd5e1 !important; }
-            .print-bg-gray { background: #f8fafc !important; }
-            #prop-pix-box-chave {
-                background: #f8fafc !important;
-                background-color: #f8fafc !important;
+            .print-bg-gray { background: #faf9f7 !important; }
+            #prop-pix-box-chave, #prop-pix-box-qrcode {
+                background: #faf9f7 !important;
+                background-color: #faf9f7 !important;
                 border: 1px solid #cbd5e1 !important;
             }
-            #prop-pix-box-chave * {
-                color: #000000 !important;
+            #prop-pix-box-chave *, #prop-pix-box-qrcode * {
+                color: #101014 !important;
             }
         }
     </style>
@@ -144,15 +395,57 @@
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-blue-600 selection:text-white">
 
     <!-- CABEÇALHO FIXO SUPERIOR (NO-PRINT) -->
-    <header class="no-print bg-[#0b0d13]/95 backdrop-blur-md border-b border-[#22293d] px-3 py-2.5 sm:p-3.5 sticky top-0 z-40">
+    <header class="no-print px-3 py-2.5 sm:p-3.5 sticky top-0 z-40">
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 shrink-0">
-                <img src="brvolts-logo.png" alt="BRvolts" class="h-6 w-auto object-contain">
-                <span class="text-xs text-white font-bold tracking-tight">BRvolts</span>
-                <span id="prop-header-tipo-doc" class="text-[11px] text-zinc-500 font-mono hidden md:inline">• Proposta Comercial</span>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <svg class="brv-official-logo shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="123" height="28" fill="none" role="img" aria-label="BRvolts Soluções Elétricas">
+                    <g transform="translate(2 0)">
+                        <path class="brv-f1" d="M17 6H45L19 35H29.5L17 58L3 32Z"/>
+                        <path class="brv-f2" d="M3 32L19 35H29.5L17 58Z"/>
+                        <path class="brv-f3" d="M47 6L61 32L47 58H19L45 29H34.5Z"/>
+                        <path class="brv-f4" d="M47 6L61 32L45 29H34.5Z"/>
+                    </g>
+                    <g class="brv-txt-br" fill-rule="evenodd">
+                        <path d="M 76 10 H 93.2 C 98.4 10 101.4 12.7 101.4 16.4 C 101.4 19.3 99.6 21.3 96.8 22.1 C 100.4 22.9 102.6 25.4 102.6 29.1 C 102.6 33.4 99.2 36 93.6 36 H 76 Z M 81.4 14.6 V 20.4 H 92.4 C 94.8 20.4 96.2 19.3 96.2 17.5 C 96.2 15.7 94.8 14.6 92.4 14.6 Z M 81.4 24.8 V 31.4 H 92.8 C 95.6 31.4 97.2 30.1 97.2 28.1 C 97.2 26.1 95.6 24.8 92.8 24.8 Z"/>
+                        <path d="M 107 10 H 124.2 C 130.1 10 133.4 13.0 133.4 17.7 C 133.4 21.3 131.3 23.7 127.6 24.5 L 134.2 36 H 127.9 L 121.6 25.1 H 112.4 V 36 H 107 Z M 112.4 14.6 V 20.6 H 123.6 C 126.4 20.6 128 19.4 128 17.6 C 128 15.8 126.4 14.6 123.6 14.6 Z"/>
+                    </g>
+                    <g class="brv-txt-volts" fill-rule="evenodd">
+                        <path d="M 134.6 10 H 140.1 L 148.6 30.1 L 157.1 10 H 162.6 L 151.6 36 H 145.6 Z"/>
+                        <path d="M 176.8 9.6 C 185.4 9.6 191.2 15.0 191.2 23 C 191.2 31.0 185.4 36.4 176.8 36.4 C 168.2 36.4 162.4 31.0 162.4 23 C 162.4 15.0 168.2 9.6 176.8 9.6 Z M 176.8 14.2 C 171.2 14.2 167.5 17.8 167.5 23 C 167.5 28.2 171.2 31.8 176.8 31.8 C 182.4 31.8 186.1 28.2 186.1 23 C 186.1 17.8 182.4 14.2 176.8 14.2 Z"/>
+                        <path d="M 195.6 10 H 200.6 V 31.4 H 216.6 V 36 H 195.6 Z"/>
+                        <path d="M 215 10 H 240.4 V 14.6 H 230.2 V 36 H 225.2 V 14.6 H 215 Z"/>
+                        <path d="M 268.8 16.6 C 268.4 12.1 264.0 9.6 256.8 9.6 C 249.2 9.6 244.4 12.6 244.4 17.0 C 244.4 21.8 248.4 23.6 255.4 24.7 C 262.0 25.8 264.6 26.7 264.6 28.8 C 264.6 30.8 262.2 31.8 257.2 31.8 C 252.2 31.8 249.6 30.6 249.0 28.4 H 243.6 C 244.0 33.4 248.8 36.4 257.2 36.4 C 265.2 36.4 270.0 33.4 270.0 28.6 C 270.0 23.8 266.0 21.9 258.6 20.8 C 252.2 19.7 249.8 18.8 249.8 16.9 C 249.8 15.1 252.2 14.2 256.8 14.2 C 261.2 14.2 263.0 15.1 263.4 16.6 Z"/>
+                    </g>
+                    <g class="brv-txt-sub" fill-rule="evenodd">
+                        <path d="M 82.1 48.6 C 82.0 47.2 80.9 46.4 79.2 46.4 C 77.4 46.4 76.3 47.3 76.3 48.7 C 76.3 50.0 77.2 50.6 79.0 51.0 C 80.6 51.3 81.1 51.6 81.1 52.3 C 81.1 53.0 80.4 53.4 79.3 53.4 C 78.1 53.4 77.5 53.0 77.4 52.2 H 76.0 C 76.1 53.7 77.3 54.6 79.3 54.6 C 81.2 54.6 82.4 53.7 82.4 52.2 C 82.4 50.9 81.5 50.2 79.7 49.9 C 78.1 49.6 77.6 49.3 77.6 48.6 C 77.6 48.0 78.2 47.6 79.2 47.6 C 80.2 47.6 80.7 47.9 80.8 48.6 Z"/>
+                        <path d="M 91.1 46.4 C 93.2 46.4 94.6 48.1 94.6 50.5 C 94.6 52.9 93.2 54.6 91.1 54.6 C 89.0 54.6 87.6 52.9 87.6 50.5 C 87.6 48.1 89.0 46.4 91.1 46.4 Z M 91.1 47.7 C 89.8 47.7 89.0 48.9 89.0 50.5 C 89.0 52.1 89.8 53.3 91.1 53.3 C 92.4 53.3 93.2 52.1 93.2 50.5 C 93.2 48.9 92.4 47.7 91.1 47.7 Z"/>
+                        <path d="M 99.8 46.5 H 101.2 V 53.2 H 105.2 V 54.5 H 99.8 Z"/>
+                        <path d="M 110.4 46.5 H 111.8 V 51.3 C 111.8 52.6 112.5 53.3 113.7 53.3 C 114.9 53.3 115.6 52.6 115.6 51.3 V 46.5 H 117.0 V 51.4 C 117.0 53.5 115.7 54.6 113.7 54.6 C 111.7 54.6 110.4 53.5 110.4 51.4 Z"/>
+                        <path d="M 128.8 49.0 C 128.5 47.3 127.3 46.4 125.7 46.4 C 123.6 46.4 122.2 48.1 122.2 50.5 C 122.2 52.9 123.6 54.6 125.7 54.6 C 127.3 54.6 128.5 53.7 128.8 52.0 H 127.4 C 127.1 52.9 126.5 53.3 125.7 53.3 C 124.4 53.3 123.6 52.1 123.6 50.5 C 123.6 48.9 124.4 47.7 125.7 47.7 C 126.5 47.7 127.1 48.1 127.4 49.0 Z"/>
+                        <path d="M 125.2 54.4 H 126.2 L 125.9 55.2 C 126.8 55.3 127.3 55.8 127.3 56.4 C 127.3 57.1 126.6 57.5 125.6 57.5 C 125.0 57.5 124.6 57.3 124.3 57.1 L 124.7 56.3 C 124.9 56.5 125.2 56.6 125.6 56.6 C 126.0 56.6 126.3 56.5 126.3 56.2 C 126.3 56.0 126.0 55.8 125.5 55.8 H 124.9 Z"/>
+                        <path d="M 137.5 46.4 C 139.6 46.4 141.0 48.1 141.0 50.5 C 141.0 52.9 139.6 54.6 137.5 54.6 C 135.4 54.6 134.0 52.9 134.0 50.5 C 134.0 48.1 135.4 46.4 137.5 46.4 Z M 137.5 47.7 C 136.2 47.7 135.4 48.9 135.4 50.5 C 135.4 52.1 136.2 53.3 137.5 53.3 C 138.8 53.3 139.6 52.1 139.6 50.5 C 139.6 48.9 138.8 47.7 137.5 47.7 Z"/>
+                        <path d="M 135.1 45.0 C 135.3 43.9 135.9 43.4 136.7 43.4 C 137.3 43.4 137.8 44.0 138.3 44.0 C 138.7 44.0 139.0 43.8 139.1 43.4 H 140.0 C 139.8 44.5 139.2 45.0 138.4 45.0 C 137.8 45.0 137.3 44.4 136.8 44.4 C 136.4 44.4 136.1 44.6 136.0 45.0 Z"/>
+                        <path d="M 146.2 46.5 H 152.0 V 47.8 H 147.6 V 49.8 H 151.4 V 51.1 H 147.6 V 53.2 H 152.0 V 54.5 H 146.2 Z"/>
+                        <path d="M 163.3 48.6 C 163.2 47.2 162.1 46.4 160.4 46.4 C 158.6 46.4 157.5 47.3 157.5 48.7 C 157.5 50.0 158.4 50.6 160.2 51.0 C 161.8 51.3 162.3 51.6 162.3 52.3 C 162.3 53.0 161.6 53.4 160.5 53.4 C 159.3 53.4 158.7 53.0 158.6 52.2 H 157.2 C 157.3 53.7 158.5 54.6 160.5 54.6 C 162.4 54.6 163.6 53.7 163.6 52.2 C 163.6 50.9 162.7 50.2 160.9 49.9 C 159.3 49.6 158.8 49.3 158.8 48.6 C 158.8 48.0 159.4 47.6 160.4 47.6 C 161.4 47.6 161.9 47.9 162.0 48.6 Z"/>
+                        <path d="M 177.2 46.5 H 183.0 V 47.8 H 178.6 V 49.8 H 182.4 V 51.1 H 178.6 V 53.2 H 183.0 V 54.5 H 177.2 Z"/>
+                        <path d="M 188.2 46.5 H 189.6 V 53.2 H 193.6 V 54.5 H 188.2 Z"/>
+                        <path d="M 198.8 46.5 H 204.6 V 47.8 H 200.2 V 49.8 H 204.0 V 51.1 H 200.2 V 53.2 H 204.6 V 54.5 H 198.8 Z"/>
+                        <path d="M 200.8 45.2 L 202.2 43.2 H 203.5 L 201.8 45.2 Z"/>
+                        <path d="M 209.8 46.5 H 216.2 V 47.8 H 213.7 V 54.5 H 212.3 V 47.8 H 209.8 Z"/>
+                        <path d="M 221.4 46.5 H 225.2 C 226.7 46.5 227.6 47.3 227.6 48.7 C 227.6 49.8 227.0 50.6 226.0 50.9 L 227.8 54.5 H 226.2 L 224.6 51.1 H 222.8 V 54.5 H 221.4 Z M 222.8 47.8 V 49.8 H 225.0 C 225.8 49.8 226.2 49.4 226.2 48.8 C 226.2 48.2 225.8 47.8 225.0 47.8 Z"/>
+                        <path d="M 233.0 46.5 H 234.6 V 54.5 H 233.0 Z"/>
+                        <path d="M 246.4 49.0 C 246.1 47.3 244.9 46.4 243.3 46.4 C 241.2 46.4 239.8 48.1 239.8 50.5 C 239.8 52.9 241.2 54.6 243.3 54.6 C 244.9 54.6 246.1 53.7 246.4 52.0 H 245.0 C 244.7 52.9 244.1 53.3 243.3 53.3 C 242.0 53.3 241.2 52.1 241.2 50.5 C 241.2 48.9 242.0 47.7 243.3 47.7 C 244.1 47.7 244.7 48.1 245.0 49.0 Z"/>
+                        <path d="M 254.3 46.5 H 255.7 L 258.4 54.5 H 256.9 L 256.3 52.7 H 253.7 L 253.1 54.5 H 251.6 Z M 255.0 48.3 L 254.1 51.5 H 255.9 Z"/>
+                        <path d="M 269.7 48.6 C 269.6 47.2 268.5 46.4 266.8 46.4 C 265.0 46.4 263.9 47.3 263.9 48.7 C 263.9 50.0 264.8 50.6 266.6 51.0 C 268.2 51.3 268.7 51.6 268.7 52.3 C 268.7 53.0 268.0 53.4 266.9 53.4 C 265.7 53.4 265.1 53.0 265.0 52.2 H 263.6 C 263.7 53.7 264.9 54.6 266.9 54.6 C 268.8 54.6 270.0 53.7 270.0 52.2 C 270.0 50.9 269.1 50.2 267.3 49.9 C 265.7 49.6 265.2 49.3 265.2 48.6 C 265.2 48.0 265.8 47.6 266.8 47.6 C 267.8 47.6 268.3 47.9 268.4 48.6 Z"/>
+                    </g>
+                </svg>
+                <span id="prop-header-tipo-doc" class="text-[11px] font-mono hidden md:inline" style="color: var(--muted);">• Proposta Comercial</span>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2">
+                <button type="button" onclick="alternarTemaProposta()" id="btn-tema-proposta" class="px-2 py-1.5 rounded-[2px] border text-xs font-mono transition flex items-center gap-1" style="background: var(--bg-sunken); border-color: var(--line); color: var(--ink);" title="Alternar tema Claro / Escuro">
+                    <span id="icone-tema-proposta">☀️</span>
+                </button>
                 <button onclick="window.print()" class="hidden sm:flex px-2.5 sm:px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-zinc-200 items-center gap-1.5 transition" title="Salvar em PDF ou Imprimir">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                     <span>PDF</span>
@@ -170,7 +463,9 @@
                         <button onclick="tirarDuvidasWhatsApp(); fecharMenuOpcoesProposta();" class="w-full text-left px-3.5 py-2.5 hover:bg-emerald-600/20 text-slate-200 hover:text-emerald-300 font-medium flex items-center gap-2 transition">
                             <span>💬</span> Falar no WhatsApp
                         </button>
-
+                        <button id="menu-btn-pix-copia" onclick="copiarPixCopiaECola(); fecharMenuOpcoesProposta();" class="w-full text-left px-3.5 py-2.5 hover:bg-emerald-600/20 text-slate-200 hover:text-emerald-300 font-medium flex items-center gap-2 transition">
+                            <span>💳</span> Copiar Código PIX
+                        </button>
                         <button id="menu-btn-pix-chave" onclick="copiarChavePixBRvolts(); fecharMenuOpcoesProposta();" class="w-full text-left px-3.5 py-2.5 hover:bg-emerald-600/20 text-slate-200 hover:text-emerald-300 font-medium flex items-center gap-2 transition">
                             <span>🔑</span> Copiar Chave Celular PIX
                         </button>
@@ -198,46 +493,102 @@
             <p class="text-xs text-zinc-400 font-medium">Buscando proposta no Supabase...</p>
         </div>
 
-        <!-- TELA DE ERRO (SE NÃO ENCONTRAR OU ACESSO DIRETO) -->
-        <div id="prop-error" class="hidden doc-panel p-8 text-center space-y-4 max-w-md mx-auto my-12 border-rose-500/40">
-            <div id="prop-error-icon" class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold">✕</div>
-            <h3 id="prop-error-title" class="text-base font-bold text-white">Proposta não encontrada</h3>
+        <!-- TELA DE ERRO (SE NÃO ENCONTRAR) -->
+        <div id="prop-error" class="hidden doc-panel p-8 text-center space-y-3 max-w-md mx-auto my-12 border-rose-500/40">
+            <div class="w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold">✕</div>
+            <h3 class="text-base font-bold text-white">Proposta não encontrada</h3>
             <p id="prop-error-msg" class="text-xs text-zinc-400 leading-relaxed">Não foi possível carregar os dados desta ordem de serviço. Por favor, verifique o link recebido.</p>
-            
-            <!-- Campo de Consulta Direta por Número de OS -->
-            <div id="prop-error-form-wrap" class="pt-2">
-                <form onsubmit="buscarOSPorInput(event)" class="flex gap-2">
-                    <input type="text" id="prop-input-os-manual" placeholder="Nº da OS (ex: 2026-0165)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500 transition">
-                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">Consultar</button>
-                </form>
-            </div>
-
-            <a href="https://api.whatsapp.com/send?phone=5521976493932&text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20minha%20proposta%20BRvolts." target="_blank" class="inline-flex items-center gap-2 mt-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition">
+            <a href="https://api.whatsapp.com/send?phone=5521976493932&text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20minha%20proposta%20BRvolts." target="_blank" class="inline-flex items-center gap-2 mt-3 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition">
                 <span>💬 Falar com a BRvolts no WhatsApp</span>
             </a>
         </div>
 
         <!-- CONTEÚDO PRINCIPAL DA PROPOSTA OFICIAL BRVOLTS -->
-        <div id="prop-content" class="hidden doc-panel rounded-3xl p-6 sm:p-10 print:border print:rounded-none space-y-8">
+        <div id="prop-content" class="hidden doc-panel cad-frame p-6 sm:p-10 print:border print:rounded-none space-y-8">
+            <span class="cad-crosshair cad-crosshair--tl" aria-hidden="true"></span>
+            <span class="cad-crosshair cad-crosshair--tr" aria-hidden="true"></span>
+            <span class="cad-crosshair cad-crosshair--bl" aria-hidden="true"></span>
+            <span class="cad-crosshair cad-crosshair--br" aria-hidden="true"></span>
             
-            <!-- TOPO DA PROPOSTA COM LOGO OFICIAL BRVOLTS (PADRÃO OFICIAL PDF) -->
+            <!-- TOPO DA PROPOSTA COM LOGO OFICIAL BRVOLTS (PADRÃO ARTCRAFT CAD) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-[#22293d] print-border">
                 <div class="flex items-center gap-4">
-                    <div class="h-16 w-auto max-w-[180px] flex items-center justify-center p-2 rounded-xl bg-zinc-900 print-bg-gray border border-zinc-800 print-border">
-                        <img src="brvolts-logo.png" alt="BRvolts" class="h-full w-auto object-contain">
-                    </div>
+                    <svg class="brv-selo-cad shrink-0 hidden sm:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="52" height="52" fill="none" aria-hidden="true">
+                        <rect class="brv-selo-rect" x="2" y="2" width="124" height="124" rx="10" stroke-width="1.5"/>
+                        <g class="brv-selo-grid" stroke-width="0.75">
+                            <line x1="16" y1="4" x2="16" y2="124"/><line x1="4" y1="16" x2="124" y2="16"/>
+                            <line x1="32" y1="4" x2="32" y2="124"/><line x1="4" y1="32" x2="124" y2="32"/>
+                            <line x1="48" y1="4" x2="48" y2="124"/><line x1="4" y1="48" x2="124" y2="48"/>
+                            <line x1="64" y1="4" x2="64" y2="124"/><line x1="4" y1="64" x2="124" y2="64"/>
+                            <line x1="80" y1="4" x2="80" y2="124"/><line x1="4" y1="80" x2="124" y2="80"/>
+                            <line x1="96" y1="4" x2="96" y2="124"/><line x1="4" y1="96" x2="124" y2="96"/>
+                            <line x1="112" y1="4" x2="112" y2="124"/><line x1="4" y1="112" x2="124" y2="112"/>
+                        </g>
+                        <g class="brv-selo-cross" stroke-width="1">
+                            <line x1="8" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="16"/>
+                            <line x1="112" y1="12" x2="120" y2="12"/><line x1="116" y1="8" x2="116" y2="16"/>
+                            <line x1="8" y1="116" x2="16" y2="116"/><line x1="12" y1="112" x2="12" y2="120"/>
+                            <line x1="112" y1="116" x2="120" y2="116"/><line x1="116" y1="112" x2="116" y2="120"/>
+                        </g>
+                        <g transform="translate(24 24) scale(1.25)">
+                            <path class="brv-f1" d="M17 6H45L19 35H29.5L17 58L3 32Z"/>
+                            <path class="brv-f2" d="M3 32L19 35H29.5L17 58Z"/>
+                            <path class="brv-f3" d="M47 6L61 32L47 58H19L45 29H34.5Z"/>
+                            <path class="brv-f4" d="M47 6L61 32L45 29H34.5Z"/>
+                        </g>
+                    </svg>
                     <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <h1 class="text-xl sm:text-2xl font-black text-white print-text-dark tracking-tight">BRvolts Soluções Elétricas</h1>
-                            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-white/10 text-[10px] bg-white/5 print:bg-white text-zinc-300 print-text-dark">
-                                <span class="text-amber-400">★★★★★</span>
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <svg class="brv-official-logo shrink-0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="184" height="42" fill="none" role="img" aria-label="BRvolts Soluções Elétricas">
+                                <g transform="translate(2 0)">
+                                    <path class="brv-f1" d="M17 6H45L19 35H29.5L17 58L3 32Z"/>
+                                    <path class="brv-f2" d="M3 32L19 35H29.5L17 58Z"/>
+                                    <path class="brv-f3" d="M47 6L61 32L47 58H19L45 29H34.5Z"/>
+                                    <path class="brv-f4" d="M47 6L61 32L45 29H34.5Z"/>
+                                </g>
+                                <g class="brv-txt-br" fill-rule="evenodd">
+                                    <path d="M 76 10 H 93.2 C 98.4 10 101.4 12.7 101.4 16.4 C 101.4 19.3 99.6 21.3 96.8 22.1 C 100.4 22.9 102.6 25.4 102.6 29.1 C 102.6 33.4 99.2 36 93.6 36 H 76 Z M 81.4 14.6 V 20.4 H 92.4 C 94.8 20.4 96.2 19.3 96.2 17.5 C 96.2 15.7 94.8 14.6 92.4 14.6 Z M 81.4 24.8 V 31.4 H 92.8 C 95.6 31.4 97.2 30.1 97.2 28.1 C 97.2 26.1 95.6 24.8 92.8 24.8 Z"/>
+                                    <path d="M 107 10 H 124.2 C 130.1 10 133.4 13.0 133.4 17.7 C 133.4 21.3 131.3 23.7 127.6 24.5 L 134.2 36 H 127.9 L 121.6 25.1 H 112.4 V 36 H 107 Z M 112.4 14.6 V 20.6 H 123.6 C 126.4 20.6 128 19.4 128 17.6 C 128 15.8 126.4 14.6 123.6 14.6 Z"/>
+                                </g>
+                                <g class="brv-txt-volts" fill-rule="evenodd">
+                                    <path d="M 134.6 10 H 140.1 L 148.6 30.1 L 157.1 10 H 162.6 L 151.6 36 H 145.6 Z"/>
+                                    <path d="M 176.8 9.6 C 185.4 9.6 191.2 15.0 191.2 23 C 191.2 31.0 185.4 36.4 176.8 36.4 C 168.2 36.4 162.4 31.0 162.4 23 C 162.4 15.0 168.2 9.6 176.8 9.6 Z M 176.8 14.2 C 171.2 14.2 167.5 17.8 167.5 23 C 167.5 28.2 171.2 31.8 176.8 31.8 C 182.4 31.8 186.1 28.2 186.1 23 C 186.1 17.8 182.4 14.2 176.8 14.2 Z"/>
+                                    <path d="M 195.6 10 H 200.6 V 31.4 H 216.6 V 36 H 195.6 Z"/>
+                                    <path d="M 215 10 H 240.4 V 14.6 H 230.2 V 36 H 225.2 V 14.6 H 215 Z"/>
+                                    <path d="M 268.8 16.6 C 268.4 12.1 264.0 9.6 256.8 9.6 C 249.2 9.6 244.4 12.6 244.4 17.0 C 244.4 21.8 248.4 23.6 255.4 24.7 C 262.0 25.8 264.6 26.7 264.6 28.8 C 264.6 30.8 262.2 31.8 257.2 31.8 C 252.2 31.8 249.6 30.6 249.0 28.4 H 243.6 C 244.0 33.4 248.8 36.4 257.2 36.4 C 265.2 36.4 270.0 33.4 270.0 28.6 C 270.0 23.8 266.0 21.9 258.6 20.8 C 252.2 19.7 249.8 18.8 249.8 16.9 C 249.8 15.1 252.2 14.2 256.8 14.2 C 261.2 14.2 263.0 15.1 263.4 16.6 Z"/>
+                                </g>
+                                <g class="brv-txt-sub" fill-rule="evenodd">
+                                    <path d="M 82.1 48.6 C 82.0 47.2 80.9 46.4 79.2 46.4 C 77.4 46.4 76.3 47.3 76.3 48.7 C 76.3 50.0 77.2 50.6 79.0 51.0 C 80.6 51.3 81.1 51.6 81.1 52.3 C 81.1 53.0 80.4 53.4 79.3 53.4 C 78.1 53.4 77.5 53.0 77.4 52.2 H 76.0 C 76.1 53.7 77.3 54.6 79.3 54.6 C 81.2 54.6 82.4 53.7 82.4 52.2 C 82.4 50.9 81.5 50.2 79.7 49.9 C 78.1 49.6 77.6 49.3 77.6 48.6 C 77.6 48.0 78.2 47.6 79.2 47.6 C 80.2 47.6 80.7 47.9 80.8 48.6 Z"/>
+                                    <path d="M 91.1 46.4 C 93.2 46.4 94.6 48.1 94.6 50.5 C 94.6 52.9 93.2 54.6 91.1 54.6 C 89.0 54.6 87.6 52.9 87.6 50.5 C 87.6 48.1 89.0 46.4 91.1 46.4 Z M 91.1 47.7 C 89.8 47.7 89.0 48.9 89.0 50.5 C 89.0 52.1 89.8 53.3 91.1 53.3 C 92.4 53.3 93.2 52.1 93.2 50.5 C 93.2 48.9 92.4 47.7 91.1 47.7 Z"/>
+                                    <path d="M 99.8 46.5 H 101.2 V 53.2 H 105.2 V 54.5 H 99.8 Z"/>
+                                    <path d="M 110.4 46.5 H 111.8 V 51.3 C 111.8 52.6 112.5 53.3 113.7 53.3 C 114.9 53.3 115.6 52.6 115.6 51.3 V 46.5 H 117.0 V 51.4 C 117.0 53.5 115.7 54.6 113.7 54.6 C 111.7 54.6 110.4 53.5 110.4 51.4 Z"/>
+                                    <path d="M 128.8 49.0 C 128.5 47.3 127.3 46.4 125.7 46.4 C 123.6 46.4 122.2 48.1 122.2 50.5 C 122.2 52.9 123.6 54.6 125.7 54.6 C 127.3 54.6 128.5 53.7 128.8 52.0 H 127.4 C 127.1 52.9 126.5 53.3 125.7 53.3 C 124.4 53.3 123.6 52.1 123.6 50.5 C 123.6 48.9 124.4 47.7 125.7 47.7 C 126.5 47.7 127.1 48.1 127.4 49.0 Z"/>
+                                    <path d="M 125.2 54.4 H 126.2 L 125.9 55.2 C 126.8 55.3 127.3 55.8 127.3 56.4 C 127.3 57.1 126.6 57.5 125.6 57.5 C 125.0 57.5 124.6 57.3 124.3 57.1 L 124.7 56.3 C 124.9 56.5 125.2 56.6 125.6 56.6 C 126.0 56.6 126.3 56.5 126.3 56.2 C 126.3 56.0 126.0 55.8 125.5 55.8 H 124.9 Z"/>
+                                    <path d="M 137.5 46.4 C 139.6 46.4 141.0 48.1 141.0 50.5 C 141.0 52.9 139.6 54.6 137.5 54.6 C 135.4 54.6 134.0 52.9 134.0 50.5 C 134.0 48.1 135.4 46.4 137.5 46.4 Z M 137.5 47.7 C 136.2 47.7 135.4 48.9 135.4 50.5 C 135.4 52.1 136.2 53.3 137.5 53.3 C 138.8 53.3 139.6 52.1 139.6 50.5 C 139.6 48.9 138.8 47.7 137.5 47.7 Z"/>
+                                    <path d="M 135.1 45.0 C 135.3 43.9 135.9 43.4 136.7 43.4 C 137.3 43.4 137.8 44.0 138.3 44.0 C 138.7 44.0 139.0 43.8 139.1 43.4 H 140.0 C 139.8 44.5 139.2 45.0 138.4 45.0 C 137.8 45.0 137.3 44.4 136.8 44.4 C 136.4 44.4 136.1 44.6 136.0 45.0 Z"/>
+                                    <path d="M 146.2 46.5 H 152.0 V 47.8 H 147.6 V 49.8 H 151.4 V 51.1 H 147.6 V 53.2 H 152.0 V 54.5 H 146.2 Z"/>
+                                    <path d="M 163.3 48.6 C 163.2 47.2 162.1 46.4 160.4 46.4 C 158.6 46.4 157.5 47.3 157.5 48.7 C 157.5 50.0 158.4 50.6 160.2 51.0 C 161.8 51.3 162.3 51.6 162.3 52.3 C 162.3 53.0 161.6 53.4 160.5 53.4 C 159.3 53.4 158.7 53.0 158.6 52.2 H 157.2 C 157.3 53.7 158.5 54.6 160.5 54.6 C 162.4 54.6 163.6 53.7 163.6 52.2 C 163.6 50.9 162.7 50.2 160.9 49.9 C 159.3 49.6 158.8 49.3 158.8 48.6 C 158.8 48.0 159.4 47.6 160.4 47.6 C 161.4 47.6 161.9 47.9 162.0 48.6 Z"/>
+                                    <path d="M 177.2 46.5 H 183.0 V 47.8 H 178.6 V 49.8 H 182.4 V 51.1 H 178.6 V 53.2 H 183.0 V 54.5 H 177.2 Z"/>
+                                    <path d="M 188.2 46.5 H 189.6 V 53.2 H 193.6 V 54.5 H 188.2 Z"/>
+                                    <path d="M 198.8 46.5 H 204.6 V 47.8 H 200.2 V 49.8 H 204.0 V 51.1 H 200.2 V 53.2 H 204.6 V 54.5 H 198.8 Z"/>
+                                    <path d="M 200.8 45.2 L 202.2 43.2 H 203.5 L 201.8 45.2 Z"/>
+                                    <path d="M 209.8 46.5 H 216.2 V 47.8 H 213.7 V 54.5 H 212.3 V 47.8 H 209.8 Z"/>
+                                    <path d="M 221.4 46.5 H 225.2 C 226.7 46.5 227.6 47.3 227.6 48.7 C 227.6 49.8 227.0 50.6 226.0 50.9 L 227.8 54.5 H 226.2 L 224.6 51.1 H 222.8 V 54.5 H 221.4 Z M 222.8 47.8 V 49.8 H 225.0 C 225.8 49.8 226.2 49.4 226.2 48.8 C 226.2 48.2 225.8 47.8 225.0 47.8 Z"/>
+                                    <path d="M 233.0 46.5 H 234.6 V 54.5 H 233.0 Z"/>
+                                    <path d="M 246.4 49.0 C 246.1 47.3 244.9 46.4 243.3 46.4 C 241.2 46.4 239.8 48.1 239.8 50.5 C 239.8 52.9 241.2 54.6 243.3 54.6 C 244.9 54.6 246.1 53.7 246.4 52.0 H 245.0 C 244.7 52.9 244.1 53.3 243.3 53.3 C 242.0 53.3 241.2 52.1 241.2 50.5 C 241.2 48.9 242.0 47.7 243.3 47.7 C 244.1 47.7 244.7 48.1 245.0 49.0 Z"/>
+                                    <path d="M 254.3 46.5 H 255.7 L 258.4 54.5 H 256.9 L 256.3 52.7 H 253.7 L 253.1 54.5 H 251.6 Z M 255.0 48.3 L 254.1 51.5 H 255.9 Z"/>
+                                    <path d="M 269.7 48.6 C 269.6 47.2 268.5 46.4 266.8 46.4 C 265.0 46.4 263.9 47.3 263.9 48.7 C 263.9 50.0 264.8 50.6 266.6 51.0 C 268.2 51.3 268.7 51.6 268.7 52.3 C 268.7 53.0 268.0 53.4 266.9 53.4 C 265.7 53.4 265.1 53.0 265.0 52.2 H 263.6 C 263.7 53.7 264.9 54.6 266.9 54.6 C 268.8 54.6 270.0 53.7 270.0 52.2 C 270.0 50.9 269.1 50.2 267.3 49.9 C 265.7 49.6 265.2 49.3 265.2 48.6 C 265.2 48.0 265.8 47.6 266.8 47.6 C 267.8 47.6 268.3 47.9 268.4 48.6 Z"/>
+                                </g>
+                            </svg>
+                            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[2px] border text-[10px] font-mono print:bg-white print-text-dark" style="border-color: var(--line); background: var(--bg-sunken); color: var(--ink);">
+                                <span style="color: var(--star-gold);">★★★★★</span>
                                 <span class="font-bold">5.0 Google</span>
                             </div>
                         </div>
-                        <p class="text-xs text-zinc-400 print-text-muted">Instalações Elétricas Especializadas • Wallbox • TRT (CFT/RJ)</p>
-                        <div class="flex items-center gap-2 mt-1 text-[11px] font-mono text-zinc-300 print-text-muted">
+                        <p class="text-xs mt-1 print-text-muted" style="color: var(--muted);">Instalações Elétricas Especializadas • Wallbox • TRT (CFT/RJ)</p>
+                        <div class="flex items-center gap-2 mt-0.5 text-[11px] font-mono print-text-muted" style="color: var(--muted);">
                             <span>CNPJ: 68.694.956/0001-74</span>
-                            <span class="text-zinc-600">•</span>
+                            <span style="color: var(--faint);">•</span>
                             <span>Maricá / Niterói - RJ</span>
                         </div>
                     </div>
@@ -288,8 +639,8 @@
 
             <!-- ESCOPO DO SERVIÇO -->
             <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-2 h-5 rounded-full bg-blue-500"></div>
+                <div class="flex items-center gap-2.5 border-b pb-2" style="border-color: var(--line);">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest" style="color: var(--brv-blue-ink);">01 //</span>
                     <h2 class="text-lg font-bold text-white print-text-dark">Especificação do Serviço</h2>
                 </div>
                 
@@ -338,8 +689,8 @@
 
             <!-- DEMONSTRATIVO FINANCEIRO -->
             <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <div class="w-2 h-5 rounded-full bg-blue-500"></div>
+                <div class="flex items-center gap-2.5 border-b pb-2" style="border-color: var(--line);">
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-widest" style="color: var(--brv-green-ink);">02 //</span>
                     <h2 id="prop-titulo-valores" class="text-lg font-bold text-white print-text-dark">Demonstrativo de Investimento</h2>
                 </div>
 
@@ -393,29 +744,44 @@
             </div>
 
             <!-- ÁREA DE PAGAMENTO PIX OFICIAL BRVOLTS (OCULTADA SE ESTIVER PAGA) -->
-            <div id="prop-area-cobranca-pix" class="space-y-3 pt-2">
-                <h3 class="text-sm font-bold text-white print-text-dark flex items-center gap-2">
-                    <img src="Pix_logo.png" alt="Pix" class="h-4 w-auto inline">
-                    Pague com PIX — Chave CNPJ Oficial BRvolts
-                </h3>
-                
-                <!-- CONDIÇÕES DE PAGAMENTO DINÂMICAS: 50% SOMENTE PARA WALLBOX -->
-                <div id="prop-condicao-pagamento-box" class="space-y-1">
-                    <!-- Renderizado via JavaScript conforme dadosServico.is_wallbox -->
+            <div id="prop-area-cobranca-pix" class="grid sm:grid-cols-3 gap-6 items-center pt-2">
+                <div class="sm:col-span-2 space-y-3">
+                    <h3 class="text-sm font-bold text-white print-text-dark flex items-center gap-2">
+                        <img src="Pix_logo.png" alt="Pix" class="h-4 w-auto inline">
+                        Pague com PIX — Chave CNPJ Oficial BRvolts
+                    </h3>
+                    
+                    <!-- CONDIÇÕES DE PAGAMENTO DINÂMICAS: 50% SOMENTE PARA WALLBOX -->
+                    <div id="prop-condicao-pagamento-box" class="space-y-1">
+                        <!-- Renderizado via JavaScript conforme dadosServico.is_wallbox -->
+                    </div>
+
+                    <div id="prop-pix-box-chave" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 print-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                        <div class="overflow-hidden">
+                            <span class="text-[10px] uppercase font-bold text-black print-text-dark block tracking-wider">Chave Oficial PIX (Celular)</span>
+                            <span id="prop-pix-chave-texto" class="text-sm sm:text-base font-mono font-black text-black print-text-dark select-all block">
+                                (21) 97649-3932
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                            <button onclick="copiarPixCopiaECola()" id="btn-copiar-pix-payload" class="no-print shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm" title="Copiar código PIX Copia e Cola com o valor preenchido">
+                                <span>📋 Copiar PIX Copia e Cola</span>
+                            </button>
+                            <button onclick="copiarChavePixBRvolts()" id="btn-copiar-pix" class="no-print shrink-0 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-black text-xs font-bold border border-slate-300 transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm" title="Copiar apenas a chave celular">
+                                <span>🔑 Copiar Chave</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div id="prop-pix-box-chave" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 print-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
-                    <div class="overflow-hidden">
-                        <span class="text-[10px] uppercase font-bold text-black print-text-dark block tracking-wider">Chave Oficial PIX (Celular)</span>
-                        <span id="prop-pix-chave-texto" class="text-sm sm:text-base font-mono font-black text-black print-text-dark select-all block">
-                            (21) 97649-3932
-                        </span>
+                <!-- QR CODE PIX DINÂMICO EXCLUSIVO DESTA PROPOSTA -->
+                <div id="prop-pix-box-qrcode" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-slate-50 border border-slate-300 print-border text-center shadow-sm">
+                    <div class="p-2.5 bg-white rounded-xl shadow-sm border border-slate-200 mb-2 relative group transform transition-transform hover:scale-105">
+                        <img id="prop-pix-qrcode-img" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=21976493932" alt="QR Code PIX Brvolts" class="w-28 h-28 sm:w-32 sm:h-32">
                     </div>
-                    <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-                        <button onclick="copiarChavePixBRvolts()" id="btn-copiar-pix" class="no-print shrink-0 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow-sm" title="Copiar apenas a chave celular">
-                            <span>🔑 Copiar Chave</span>
-                        </button>
-                    </div>
+                    <span id="prop-pix-valor-legenda" class="text-sm font-black text-black print-text-dark font-mono block">R$ 0,00</span>
+                    <span id="prop-pix-tipo-legenda" class="text-[10px] font-bold text-black print-text-dark font-mono block">PIX Exclusivo desta OS</span>
+                    <span class="text-[9.5px] text-black print-text-dark font-medium mt-0.5 block">Aponte a câmera do aplicativo do seu banco</span>
                 </div>
             </div>
 
@@ -646,22 +1012,22 @@
     </main>
 
     <!-- BARRA FIXA DE AÇÃO NO RODAPÉ (NO-PRINT) -->
-    <div id="prop-action-bar" class="hidden no-print fixed bottom-0 left-0 right-0 z-50 bg-[#0b0d13] border-t border-[#22293d] shadow-2xl p-3 sm:p-4">
+    <div id="prop-action-bar" class="hidden no-print fixed bottom-0 left-0 right-0 z-50 shadow-2xl p-3 sm:p-4">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="hidden sm:flex items-center gap-3">
-                <span class="text-xs text-zinc-400">Total do Investimento:</span>
-                <span id="prop-bar-valor" class="text-lg font-black text-emerald-400 font-mono">R$ 0,00</span>
+                <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--muted);">Total do Investimento:</span>
+                <span id="prop-bar-valor" class="text-lg font-black font-mono" style="color: var(--brv-green-ink);">R$ 0,00</span>
             </div>
 
             <div class="flex items-center gap-2 w-full sm:w-auto">
-                <button onclick="tirarDuvidasWhatsApp()" class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-bold text-xs border border-zinc-700 flex items-center justify-center gap-2 transition">
-                    <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.97.53 1.776.814 2.802.814 3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.774-5.774-5.766zm3.376 8.21c-.141.396-.708.736-1.026.782-.319.046-.713.069-2.146-.502-1.78-.711-2.903-2.525-2.992-2.643-.089-.118-.724-.963-.724-1.836 0-.874.457-1.303.62-1.482.163-.178.356-.223.475-.223.119 0 .237.002.341.007.11.005.257-.042.402.308.15.361.509 1.242.553 1.332.044.09.074.194.015.312-.059.119-.089.193-.178.297-.089.104-.187.232-.267.312-.089.089-.182.186-.078.365.104.178.462.763.992 1.235.683.608 1.259.797 1.437.886.178.089.282.074.386-.045.104-.119.445-.519.564-.697.119-.178.237-.149.396-.089.159.059 1.009.475 1.182.562.173.087.288.131.331.205.043.074.043.431-.098.827z"/></svg>
+                <button onclick="tirarDuvidasWhatsApp()" class="flex-1 sm:flex-none px-4 py-3 rounded-[2px] border font-bold text-xs flex items-center justify-center gap-2 transition" style="background: var(--bg-sunken); border-color: var(--line-strong); color: var(--ink);">
+                    <svg class="w-4 h-4" style="color: var(--brv-green);" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.97.53 1.776.814 2.802.814 3.181 0 5.768-2.586 5.768-5.766 0-3.18-2.587-5.766-5.774-5.774-5.766zm3.376 8.21c-.141.396-.708.736-1.026.782-.319.046-.713.069-2.146-.502-1.78-.711-2.903-2.525-2.992-2.643-.089-.118-.724-.963-.724-1.836 0-.874.457-1.303.62-1.482.163-.178.356-.223.475-.223.119 0 .237.002.341.007.11.005.257-.042.402.308.15.361.509 1.242.553 1.332.044.09.074.194.015.312-.059.119-.089.193-.178.297-.089.104-.187.232-.267.312-.089.089-.182.186-.078.365.104.178.462.763.992 1.235.683.608 1.259.797 1.437.886.178.089.282.074.386-.045.104-.119.445-.519.564-.697.119-.178.237-.149.396-.089.159.059 1.009.475 1.182.562.173.087.288.131.331.205.043.074.043.431-.098.827z"/></svg>
                     Falar com Wellington (WhatsApp)
                 </button>
 
-                <button onclick="abrirModalAssinatura()" id="btn-aprovar-proposta" class="flex-1 sm:flex-none px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500 hover:from-blue-500 hover:to-emerald-400 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2 transition transform active:scale-95">
+                <button onclick="abrirModalAssinatura()" id="btn-aprovar-proposta" class="btn-wa-fluid flex-1 sm:flex-none px-6 py-3 rounded-[2px] text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition transform active:scale-95">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-                    Assinar & Aprovar Orçamento
+                    Assinar &amp; Aprovar Orçamento
                 </button>
             </div>
         </div>
@@ -672,7 +1038,17 @@
         <div class="doc-panel max-w-lg w-full rounded-3xl p-5 sm:p-7 space-y-4 border border-blue-500/40 shadow-2xl">
             <div class="flex items-center justify-between border-b border-[#22293d] pb-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">✍️</div>
+                    <div class="w-9 h-9 rounded-[2px] border flex items-center justify-center p-1" style="background: var(--bg-sunken); border-color: var(--line);">
+                        <svg class="brv-selo-cad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="28" height="28" fill="none" aria-hidden="true">
+                            <rect class="brv-selo-rect" x="2" y="2" width="124" height="124" rx="10" stroke-width="1.5"/>
+                            <g transform="translate(24 24) scale(1.25)">
+                                <path class="brv-f1" d="M17 6H45L19 35H29.5L17 58L3 32Z"/>
+                                <path class="brv-f2" d="M3 32L19 35H29.5L17 58Z"/>
+                                <path class="brv-f3" d="M47 6L61 32L47 58H19L45 29H34.5Z"/>
+                                <path class="brv-f4" d="M47 6L61 32L45 29H34.5Z"/>
+                            </g>
+                        </svg>
+                    </div>
                     <div>
                         <h3 class="text-sm font-black text-white">Assinatura Digital do Cliente</h3>
                         <p class="text-[10px] text-zinc-400">Assine com o dedo na tela ou com o cursor do mouse</p>
@@ -715,8 +1091,16 @@
     <!-- MODAL DE SUCESSO DO ACEITE ONLINE -->
     <div id="modal-sucesso-aceite" class="fixed inset-0 z-50 bg-black/85 hidden flex items-center justify-center p-4">
         <div class="doc-panel max-w-md w-full rounded-3xl p-6 sm:p-8 text-center space-y-4 border border-emerald-500/40">
-            <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/30">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            <div class="w-16 h-16 rounded-[2px] border flex items-center justify-center mx-auto p-1.5" style="background: var(--bg-sunken); border-color: var(--brv-green);">
+                <svg class="brv-selo-cad" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="48" height="48" fill="none" aria-hidden="true">
+                    <rect class="brv-selo-rect" x="2" y="2" width="124" height="124" rx="10" stroke-width="1.5"/>
+                    <g transform="translate(24 24) scale(1.25)">
+                        <path class="brv-f1" d="M17 6H45L19 35H29.5L17 58L3 32Z"/>
+                        <path class="brv-f2" d="M3 32L19 35H29.5L17 58Z"/>
+                        <path class="brv-f3" d="M47 6L61 32L47 58H19L45 29H34.5Z"/>
+                        <path class="brv-f4" d="M47 6L61 32L45 29H34.5Z"/>
+                    </g>
+                </svg>
             </div>
             
             <h3 class="text-xl font-black text-white">Orçamento Aprovado com Sucesso!</h3>
@@ -846,49 +1230,6 @@
             }
         }
 
-        function mostrarAcessoSemParametro() {
-            ocultarLoading();
-            const content = document.getElementById('prop-content');
-            if (content) {
-                content.classList.add('hidden');
-                content.style.display = 'none';
-            }
-            const bar = document.getElementById('prop-action-bar');
-            if (bar) {
-                bar.classList.add('hidden');
-                bar.style.display = 'none';
-            }
-            const err = document.getElementById('prop-error');
-            if (err) {
-                err.classList.remove('hidden');
-                err.style.display = 'block';
-                err.classList.remove('border-rose-500/40');
-                err.classList.add('border-blue-500/40');
-            }
-            const icon = document.getElementById('prop-error-icon');
-            if (icon) {
-                icon.className = 'w-12 h-12 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mx-auto text-xl font-bold';
-                icon.innerText = '📋';
-            }
-            const title = document.getElementById('prop-error-title');
-            if (title) {
-                title.innerText = 'Acesso à Proposta Comercial & OS';
-            }
-            const msgEl = document.getElementById('prop-error-msg');
-            if (msgEl) {
-                msgEl.innerText = 'Para visualizar sua proposta técnica ou ordem de serviço, acesse o link exclusivo enviado pelo nosso atendimento no WhatsApp ou consulte informando o número da sua OS abaixo:';
-            }
-        }
-
-        function buscarOSPorInput(e) {
-            if (e) e.preventDefault();
-            const input = document.getElementById('prop-input-os-manual');
-            const val = input ? input.value.trim() : '';
-            if (!val) return;
-            const clean = val.replace(/^OS[-_\s]*/i, '').trim();
-            window.location.search = `?os=${encodeURIComponent(clean)}`;
-        }
-
         function mostrarErro(mensagem) {
             ocultarLoading();
             const content = document.getElementById('prop-content');
@@ -905,17 +1246,6 @@
             if (err) {
                 err.classList.remove('hidden');
                 err.style.display = 'block';
-                err.classList.remove('border-blue-500/40');
-                err.classList.add('border-rose-500/40');
-            }
-            const icon = document.getElementById('prop-error-icon');
-            if (icon) {
-                icon.className = 'w-12 h-12 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto text-xl font-bold';
-                icon.innerText = '✕';
-            }
-            const title = document.getElementById('prop-error-title');
-            if (title) {
-                title.innerText = 'Proposta não encontrada';
             }
             const msgEl = document.getElementById('prop-error-msg');
             if (msgEl && mensagem) {
@@ -931,44 +1261,48 @@
             const rawParam = urlParams.get('id') || urlParams.get('os') || urlParams.get('os_number') || urlParams.get('proposta');
             const servId = rawParam ? rawParam.trim() : '';
 
-            // SEGURANÇA E PRIVACIDADE: Jamais expor a última OS para acessos sem identificador na URL
-            if (!servId) {
-                mostrarAcessoSemParametro();
-                return;
-            }
-
             try {
                 let sData = null;
                 let cData = null;
 
-                // 1. Se for numérico puro (ex: id bigint do Supabase: 209, 210)
-                if (/^\d+$/.test(servId)) {
-                    try {
-                        const resId = await BRvoltsDB.select('servicos', `id=eq.${encodeURIComponent(servId)}&select=*`);
-                        if (resId && resId.length > 0) sData = resId[0];
-                    } catch (e) {
-                        console.warn('Busca por id falhou:', e);
-                    }
-                }
-
-                // 2. Se não encontrou ou não for puramente numérico, buscar por os_number exato
-                if (!sData) {
-                    const cleanOs = servId.replace(/^OS[-_\s]*/i, '').trim();
-                    try {
-                        const resOs = await BRvoltsDB.select('servicos', `os_number=eq.${encodeURIComponent(cleanOs)}&select=*`);
-                        if (resOs && resOs.length > 0) sData = resOs[0];
-                    } catch (e) {
-                        console.warn('Busca por os_number exato falhou:', e);
-                    }
-
-                    // 3. Fallback: busca por ilike
-                    if (!sData) {
+                if (servId) {
+                    // 1. Se for numérico puro (ex: id bigint do Supabase: 209, 210)
+                    if (/^\d+$/.test(servId)) {
                         try {
-                            const resIlike = await BRvoltsDB.select('servicos', `os_number=ilike.%${encodeURIComponent(cleanOs)}%&select=*`);
-                            if (resIlike && resIlike.length > 0) sData = resIlike[0];
+                            const resId = await BRvoltsDB.select('servicos', `id=eq.${encodeURIComponent(servId)}&select=*`);
+                            if (resId && resId.length > 0) sData = resId[0];
                         } catch (e) {
-                            console.warn('Busca por os_number ilike falhou:', e);
+                            console.warn('Busca por id falhou:', e);
                         }
+                    }
+
+                    // 2. Se não encontrou ou não for puramente numérico, buscar por os_number exato
+                    if (!sData) {
+                        const cleanOs = servId.replace(/^OS[-_\s]*/i, '').trim();
+                        try {
+                            const resOs = await BRvoltsDB.select('servicos', `os_number=eq.${encodeURIComponent(cleanOs)}&select=*`);
+                            if (resOs && resOs.length > 0) sData = resOs[0];
+                        } catch (e) {
+                            console.warn('Busca por os_number exato falhou:', e);
+                        }
+
+                        // 3. Fallback: busca por ilike
+                        if (!sData) {
+                            try {
+                                const resIlike = await BRvoltsDB.select('servicos', `os_number=ilike.%${encodeURIComponent(cleanOs)}%&select=*`);
+                                if (resIlike && resIlike.length > 0) sData = resIlike[0];
+                            } catch (e) {
+                                console.warn('Busca por os_number ilike falhou:', e);
+                            }
+                        }
+                    }
+                } else {
+                    // Sem ID fornecido: buscar a OS mais recente no banco como fallback de prévia
+                    try {
+                        const resRecent = await BRvoltsDB.select('servicos', 'order=id.desc&limit=1&select=*');
+                        if (resRecent && resRecent.length > 0) sData = resRecent[0];
+                    } catch (e) {
+                        console.warn('Falha ao obter OS mais recente:', e);
                     }
                 }
 
@@ -1178,8 +1512,12 @@
                     txid: txidPix
                 });
 
-                const chaveTextoEl = document.getElementById('prop-pix-chave-texto');
-                if (chaveTextoEl) chaveTextoEl.innerText = '(21) 97649-3932';
+                document.getElementById('prop-pix-chave-texto').innerText = '(21) 97649-3932';
+                const elValLegenda = document.getElementById('prop-pix-valor-legenda');
+                const elTipoLegenda = document.getElementById('prop-pix-tipo-legenda');
+                if (elValLegenda) elValLegenda.innerText = formatarMoeda(valorPix);
+                if (elTipoLegenda) elTipoLegenda.innerText = isWallbox ? '⚡ Entrada 50% Wallbox' : '⚡ Valor Integral da Obra';
+                document.getElementById('prop-pix-qrcode-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(pixPayloadGlobal)}`;
             }
 
             // Status Badge
@@ -1640,7 +1978,19 @@
         }
 
         function copiarPixCopiaECola() {
-            copiarChavePixBRvolts();
+            const payload = pixPayloadGlobal || '21976493932';
+            navigator.clipboard.writeText(payload).then(() => {
+                const btn = document.getElementById('btn-copiar-pix-payload');
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = '✓ Código PIX Copiado!';
+                    btn.classList.add('bg-emerald-500', 'text-zinc-950');
+                    setTimeout(() => {
+                        btn.innerHTML = orig;
+                        btn.classList.remove('bg-emerald-500', 'text-zinc-950');
+                    }, 2500);
+                }
+            });
         }
 
         function copiarChavePixBRvolts() {
@@ -1726,6 +2076,32 @@
         function formatarMoeda(v) {
             return (parseFloat(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
+
+        function aplicarTemaProposta(tema) {
+            const root = document.documentElement;
+            const icon = document.getElementById('icone-tema-proposta');
+            if (tema === 'light') {
+                root.setAttribute('data-theme', 'light');
+                if (icon) icon.textContent = '🌙';
+            } else {
+                root.removeAttribute('data-theme');
+                if (icon) icon.textContent = '☀️';
+            }
+        }
+
+        function alternarTemaProposta() {
+            const atual = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+            const proximo = atual === 'light' ? 'dark' : 'light';
+            try { localStorage.setItem('brvolts_proposta_theme', proximo); } catch (e) {}
+            aplicarTemaProposta(proximo);
+        }
+
+        (function initTemaProposta() {
+            try {
+                const salvo = localStorage.getItem('brvolts_proposta_theme');
+                if (salvo === 'light') aplicarTemaProposta('light');
+            } catch (e) {}
+        })();
 
         document.addEventListener('DOMContentLoaded', carregarProposta);
     </script>
